@@ -518,27 +518,30 @@ function App() {
       </section>
 
       {/* Depoimentos de Clientes */}
-      <section className="py-16 px-4">
+      <section className="py-16 px-4 fade-in-section">
         <div className="container mx-auto">
           <h2 className="text-4xl font-bold text-center mb-12 bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent">
             O que Nossos Clientes Dizem
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
             {customerReviews.map((review) => (
-              <Card key={review.name} className="bg-slate-800/60 border-cyan-500/20 shadow-lg">
-                <CardContent className="p-6">
-                  <div className="flex items-start gap-4 mb-5">
-                    <div className="h-12 w-12 shrink-0 rounded-full bg-gradient-to-br from-cyan-500 to-purple-600 flex items-center justify-center text-xl font-bold text-white">
+              <Card key={review.name} className="bg-slate-800/60 border-cyan-500/20 hover:border-cyan-400/40 transition-all duration-300 h-full">
+                <CardContent className="p-6 flex flex-col h-full">
+                  <div className="flex items-center gap-3 mb-4">
+                    <div className="w-10 h-10 rounded-full bg-gradient-to-r from-cyan-500 to-purple-600 flex items-center justify-center text-white font-bold text-lg">
                       {review.initial}
                     </div>
                     <div>
-                      <h3 className="text-xl font-semibold text-cyan-300">{review.name}</h3>
-                      <p className="text-sm text-slate-400">{review.since}</p>
+                      <p className="text-white font-semibold">{review.name}</p>
+                      <p className="text-slate-400 text-xs">{review.since}</p>
                     </div>
                   </div>
-                  <p className="text-sm text-purple-300 mb-3">Produto avaliado: {review.product}</p>
-                  <p className="text-slate-200 leading-relaxed mb-5">“{review.quote}”</p>
-                  <p className="text-xs text-slate-500">Avaliado em {review.date}</p>
+                  <p className="text-cyan-300 text-sm mb-2"><span className="font-semibold">Produto avaliado:</span> {review.product}</p>
+                  <div className="flex gap-0.5 mb-3">
+                    {[1, 2, 3, 4, 5].map((star) => <Star key={star} className="w-4 h-4 fill-yellow-400 text-yellow-400" />)}
+                  </div>
+                  <p className="text-slate-300 text-sm leading-relaxed flex-1">“{review.quote}”</p>
+                  <p className="text-slate-500 text-xs mt-4">Avaliado em {review.date}</p>
                 </CardContent>
               </Card>
             ))}
