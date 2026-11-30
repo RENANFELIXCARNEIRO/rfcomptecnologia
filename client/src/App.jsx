@@ -21,7 +21,7 @@ import pc14 from './assets/IMG-20250630-WA0051.jpg'
 import pc15 from './assets/pc-portfolio-15.jpg'
 import './App.css'
 
-const rfcompLogo = 'https://d2xsxph8kpxj0f.cloudfront.net/310519663044498456/68HKDYGGBEmamgzDeX896d/LogoRfcomp_bbbf7b9b.png'
+const rfcompLogo = '/rfcomp-logo.png'
 
 function App() {
   const [activeSection, setActiveSection] = useState('home')
