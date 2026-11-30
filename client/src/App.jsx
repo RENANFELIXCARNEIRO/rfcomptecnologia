@@ -23,6 +23,41 @@ import './App.css'
 
 const rfcompLogo = '/rfcomp-logo.png'
 
+const customerReviews = [
+  {
+    initial: 'M',
+    name: 'Marcelo',
+    since: 'Na OLX desde agosto de 2023',
+    product: 'Kit AMD Athlon 3000G + Placa-mãe ASUS A320M - Completo',
+    quote: 'Ótimo vendedor, trouxe a mobo e o processador em perfeitas condições e respondeu todas as minhas dúvidas. Aprovo e recomendo!!!',
+    date: '22/01/2026 - 19h48',
+  },
+  {
+    initial: 'B',
+    name: 'Bernadete',
+    since: 'Na OLX desde fevereiro de 2018',
+    product: 'Kit Gamer - Placa Mãe Machinist X99 B9 + Xeon E5 2667 V4',
+    quote: 'Tudo certo e funcionando nota 10',
+    date: '10/01/2026 - 19h30',
+  },
+  {
+    initial: 'L',
+    name: 'Leandro',
+    since: 'Na OLX desde novembro de 2024',
+    product: 'Placa de vídeo - AMD RX 470 4Gb - Desempenho Semelhante a RX 580',
+    quote: 'Funcionou tudo bem, ótimo vendedor. Atencioso e comunicativo. Fez testes e tudo mais conforme eu pedia. Valeu muito a pena.',
+    date: '21/11/2025 - 13h18',
+  },
+  {
+    initial: 'A',
+    name: 'Arthur',
+    since: 'Na OLX desde novembro de 2018',
+    product: 'Placa Mãe Intel H470 - Lga1200 - Revenger - 10ª e 11ª Geração Intel',
+    quote: 'Enviou rápido, negociou bem, gente fina. E o produto tava em ótimo estado',
+    date: '12/11/2025 - 19h24',
+  },
+]
+
 function App() {
   const [activeSection, setActiveSection] = useState('home')
   const [selectedImage, setSelectedImage] = useState(null)
@@ -489,18 +524,24 @@ function App() {
             O que Nossos Clientes Dizem
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div className="flex justify-center">
-              <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663044498456/68HKDYGGBEmamgzDeX896d/avaliação1_cf775ba7.JPG" alt="Avaliação 1" className="w-full max-w-sm h-auto rounded-lg shadow-lg border border-cyan-500/20" />
-            </div>
-            <div className="flex justify-center">
-              <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663044498456/68HKDYGGBEmamgzDeX896d/Avaliação2_71389b92.JPG" alt="Avaliação 2" className="w-full max-w-sm h-auto rounded-lg shadow-lg border border-cyan-500/20" />
-            </div>
-            <div className="flex justify-center">
-              <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663044498456/68HKDYGGBEmamgzDeX896d/Avaliação3_49d2dc01.JPG" alt="Avaliação 3" className="w-full max-w-sm h-auto rounded-lg shadow-lg border border-cyan-500/20" />
-            </div>
-            <div className="flex justify-center">
-              <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663044498456/68HKDYGGBEmamgzDeX896d/Avaliação4_b5266287.JPG" alt="Avaliação 4" className="w-full max-w-sm h-auto rounded-lg shadow-lg border border-cyan-500/20" />
-            </div>
+            {customerReviews.map((review) => (
+              <Card key={review.name} className="bg-slate-800/60 border-cyan-500/20 shadow-lg">
+                <CardContent className="p-6">
+                  <div className="flex items-start gap-4 mb-5">
+                    <div className="h-12 w-12 shrink-0 rounded-full bg-gradient-to-br from-cyan-500 to-purple-600 flex items-center justify-center text-xl font-bold text-white">
+                      {review.initial}
+                    </div>
+                    <div>
+                      <h3 className="text-xl font-semibold text-cyan-300">{review.name}</h3>
+                      <p className="text-sm text-slate-400">{review.since}</p>
+                    </div>
+                  </div>
+                  <p className="text-sm text-purple-300 mb-3">Produto avaliado: {review.product}</p>
+                  <p className="text-slate-200 leading-relaxed mb-5">“{review.quote}”</p>
+                  <p className="text-xs text-slate-500">Avaliado em {review.date}</p>
+                </CardContent>
+              </Card>
+            ))}
           </div>
           <div className="text-center mt-12">
             <p className="text-slate-400 mb-4">Veja mais avaliações no nosso perfil da OLX</p>
@@ -790,4 +831,3 @@ function App() {
 }
 
 export default App
-
