@@ -357,7 +357,7 @@ function App() {
               </div>
               <div className="flex justify-center">
                 <img 
-                  src="https://d2xsxph8kpxj0f.cloudfront.net/310519663044498456/68HKDYGGBEmamgzDeX896d/ChatGPTImage19demar.de2026,11_18_21-Editado_00604f4f.png" 
+                  src="/rfcomp-atendimento.png" 
                   alt="Atendimento RFComp" 
                   className="w-full max-w-md h-auto"
                 />
