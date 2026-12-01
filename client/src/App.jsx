@@ -731,7 +731,7 @@ function App() {
           </h2>
           <Card className="bg-slate-800/80 border-cyan-500/30">
             <CardContent className="pt-6">
-              <form action="https://formspree.io/f/xojpqooz" method="POST" className="space-y-6">
+                            <form action="https://formspree.io/f/xojpqooz" onSubmit={(event) => { event.preventDefault(); const form = event.currentTarget; const showStatus = (message, className) => { let status = form.querySelector('[data-form-status]'); if (!status) { status = document.createElement('p'); status.dataset.formStatus = ''; form.appendChild(status); } status.className = `text-sm text-center ${className}`; status.textContent = message; }; fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } }).then(() => { form.reset(); showStatus('Orçamento enviado com sucesso!', 'text-green-400'); }).catch(() => { showStatus('Não foi possível enviar agora. Tente novamente.', 'text-red-400'); }); }} className="space-y-6">
                 <div>
                   <label className="block text-cyan-300 font-semibold mb-2">Nome Completo</label>
                   <input type="text" name="name" placeholder="Seu nome" required className="w-full px-4 py-2 bg-slate-700 border border-cyan-500/20 rounded-lg text-white placeholder-slate-400 focus:outline-none focus:border-cyan-500" />
