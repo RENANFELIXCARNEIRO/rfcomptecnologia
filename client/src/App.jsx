@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Button } from '@/components/ui/button.jsx'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card.jsx'
 import { Badge } from '@/components/ui/badge.jsx'
@@ -62,6 +62,25 @@ function App() {
   const [activeSection, setActiveSection] = useState('home')
   const [selectedImage, setSelectedImage] = useState(null)
   const [copied, setCopied] = useState(false)
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('fade-in-visible')
+          }
+        })
+      },
+      { threshold: 0.1 }
+    )
+
+    document.querySelectorAll('.fade-in-section').forEach((section) => {
+      observer.observe(section)
+    })
+
+    return () => observer.disconnect()
+  }, [])
 
   const copyToClipboard = () => {
     navigator.clipboard.writeText('renan.rfcomp@gmail.com')
@@ -292,7 +311,7 @@ function App() {
       </section>
 
       {/* Portfolio Section */}
-      <section id="portfolio" className="py-16 px-4 bg-slate-900/30">
+      <section id="portfolio" className="py-16 px-4 bg-slate-900/30 fade-in-section">
         <div className="container mx-auto">
           <h2 className="text-4xl font-bold text-center mb-4 bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent">
             Nossos PCs Montados
@@ -371,7 +390,7 @@ function App() {
       )}
 
       {/* About Section */}
-      <section id="about" className="py-20 px-4 bg-slate-900/50">
+      <section id="about" className="py-20 px-4 bg-slate-900/50 fade-in-section">
         <div className="container mx-auto">
           {/* Quem Somos */}
           <div className="mb-20">
@@ -581,7 +600,7 @@ function App() {
       </section>
 
       {/* FAQ */}
-      <section className="py-16 px-4">
+      <section className="py-16 px-4 fade-in-section">
         <div className="container mx-auto max-w-3xl">
           <h2 className="text-4xl font-bold text-center mb-12 bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent">
             Perguntas Frequentes
@@ -623,7 +642,7 @@ function App() {
       </section>
 
       {/* Venda de Peças */}
-      <section id="parts" className="py-16 px-4 bg-slate-900/50">
+      <section id="parts" className="py-16 px-4 bg-slate-900/50 fade-in-section">
         <div className="container mx-auto">
           <h2 className="text-4xl font-bold text-center mb-12 bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent">
             Venda de Peças
@@ -679,7 +698,7 @@ function App() {
       </section>
 
       {/* Formulário de Orçamento */}
-      <section id="budget" className="py-16 px-4 bg-gradient-to-b from-slate-800/50 to-slate-900/50">
+      <section id="budget" className="py-16 px-4 bg-gradient-to-b from-slate-800/50 to-slate-900/50 fade-in-section">
         <div className="container mx-auto max-w-2xl">
           <h2 className="text-4xl font-bold text-center mb-12 bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent">
             Solicite um Orçamento
@@ -729,7 +748,7 @@ function App() {
       </section>
 
       {/* Contact Section */}
-      <section id="contact" className="py-16 px-4">
+      <section id="contact" className="py-16 px-4 fade-in-section">
         <div className="container mx-auto">
           <h2 className="text-4xl font-bold text-center mb-12 bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent">
             Entre em Contato
