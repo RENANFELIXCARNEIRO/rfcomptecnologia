@@ -381,7 +381,7 @@ function App() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
               <div>
                 <p className="text-lg text-slate-300 mb-6">
-                  A RFComp é uma empresa especializada na venda de computadores e peças, criada com o objetivo de oferecer produtos de qualidade com preço acessível e um atendimento realmente diferenciado.
+                  A RFComp é uma empresa especializada na venda de computadores e peças, criada em 2019 com o objetivo de oferecer produtos de qualidade com preço acessível e um atendimento realmente diferenciado.
                 </p>
                 <p className="text-lg text-slate-300 mb-6">
                   A empresa nasceu da própria experiência de dificuldade ao montar um primeiro computador, onde faltavam explicações claras, transparência nas vendas e suporte verdadeiro ao cliente.
@@ -512,6 +512,29 @@ function App() {
                   Utilizamos apenas peças de qualidade comprovada e das marcas mais renomadas do mercado, garantindo durabilidade, desempenho e estabilidade para suas necessidades.
                 </p>
               </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Estatísticas */}
+      <section className="py-16 px-4 bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 fade-in-section">
+        <div className="container mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+            <div className="p-8">
+              <div className="text-5xl md:text-6xl font-bold text-cyan-400 mb-2">+0</div>
+              <div className="text-lg text-slate-300">PCs Montados</div>
+              <div className="w-16 h-1 bg-gradient-to-r from-cyan-400 to-purple-500 mx-auto mt-4 rounded-full" />
+            </div>
+            <div className="p-8">
+              <div className="text-5xl md:text-6xl font-bold text-purple-400 mb-2">+0</div>
+              <div className="text-lg text-slate-300">Clientes Atendidos</div>
+              <div className="w-16 h-1 bg-gradient-to-r from-purple-400 to-pink-500 mx-auto mt-4 rounded-full" />
+            </div>
+            <div className="p-8">
+              <div className="text-5xl md:text-6xl font-bold text-green-400 mb-2">0+</div>
+              <div className="text-lg text-slate-300">Anos de Experiência</div>
+              <div className="w-16 h-1 bg-gradient-to-r from-green-400 to-cyan-500 mx-auto mt-4 rounded-full" />
             </div>
           </div>
         </div>
@@ -824,7 +847,7 @@ function App() {
 
           {/* Copyright */}
           <div className="border-t border-slate-700 pt-6 text-center">
-            <p className="text-slate-400 mb-1">© 2024 RFCOMP TECNOLOGIA LTDA. Todos os direitos reservados.</p>
+            <p className="text-slate-400 mb-1">© 2026 RFCOMP TECNOLOGIA LTDA. Todos os direitos reservados.</p>
             <p className="text-slate-500 text-xs">Osasco, SP</p>
           </div>
         </div>
