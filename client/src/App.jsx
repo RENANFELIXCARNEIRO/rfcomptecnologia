@@ -69,6 +69,32 @@ function App() {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add('fade-in-visible')
+
+            entry.target.querySelectorAll('[data-counter-target]').forEach((counter) => {
+              if (counter.dataset.counted === 'true') return
+
+              counter.dataset.counted = 'true'
+              const target = Number(counter.dataset.counterTarget)
+              const prefix = counter.dataset.counterPrefix || ''
+              const suffix = counter.dataset.counterSuffix || ''
+              const duration = 1000
+              const startedAt = performance.now()
+
+              const updateCounter = (now) => {
+                const progress = Math.min((now - startedAt) / duration, 1)
+                const easedProgress = 1 - Math.pow(1 - progress, 3)
+                const value = Math.floor(target * easedProgress)
+                counter.textContent = `${prefix}${value}${suffix}`
+
+                if (progress < 1) {
+                  requestAnimationFrame(updateCounter)
+                } else {
+                  counter.textContent = `${prefix}${target}${suffix}`
+                }
+              }
+
+              requestAnimationFrame(updateCounter)
+            })
           }
         })
       },
@@ -541,17 +567,17 @@ function App() {
         <div className="container mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
             <div className="p-8">
-              <div className="text-5xl md:text-6xl font-bold text-cyan-400 mb-2">+0</div>
+              <div className="text-5xl md:text-6xl font-bold text-cyan-400 mb-2" data-counter-target="200" data-counter-prefix="+">+0</div>
               <div className="text-lg text-slate-300">PCs Montados</div>
               <div className="w-16 h-1 bg-gradient-to-r from-cyan-400 to-purple-500 mx-auto mt-4 rounded-full" />
             </div>
             <div className="p-8">
-              <div className="text-5xl md:text-6xl font-bold text-purple-400 mb-2">+0</div>
+              <div className="text-5xl md:text-6xl font-bold text-purple-400 mb-2" data-counter-target="500" data-counter-prefix="+">+0</div>
               <div className="text-lg text-slate-300">Clientes Atendidos</div>
               <div className="w-16 h-1 bg-gradient-to-r from-purple-400 to-pink-500 mx-auto mt-4 rounded-full" />
             </div>
             <div className="p-8">
-              <div className="text-5xl md:text-6xl font-bold text-green-400 mb-2">0+</div>
+              <div className="text-5xl md:text-6xl font-bold text-green-400 mb-2" data-counter-target="6" data-counter-suffix="+">0+</div>
               <div className="text-lg text-slate-300">Anos de Experiência</div>
               <div className="w-16 h-1 bg-gradient-to-r from-green-400 to-cyan-500 mx-auto mt-4 rounded-full" />
             </div>
